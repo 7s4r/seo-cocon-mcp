@@ -130,14 +130,14 @@ test("follows http to https to www, and refuses another site", async () => {
 
 test("reads robots.txt rules", () => {
   const robots = parseRobots(
-    "User-agent: SeoCoconBot\nUser-agent: Other\nDisallow: /a\nAllow: /a/ok\nDisallow: /*.php$\nDisallow: /x*y*z\n\nUser-agent: *\nDisallow: /\nSitemap: https://example.com/s.xml",
-    "SeoCoconBot"
+    "User-agent: SeoTopicClustersBot\nUser-agent: Other\nDisallow: /a\nAllow: /a/ok\nDisallow: /*.php$\nDisallow: /x*y*z\n\nUser-agent: *\nDisallow: /\nSitemap: https://example.com/s.xml",
+    "SeoTopicClustersBot"
   );
   const allowed = (path) => robots.isAllowed(new URL(path, "https://example.com"));
   assert.deepEqual(["/", "/a", "/a/ok", "/i.php", "/i.php?q", "/x1y2z3", "/x1z"].map(allowed), [true, false, true, false, true, false, true]);
   assert.deepEqual(robots.sitemaps, ["https://example.com/s.xml"]);
-  assert.equal(parseRobots("User-agent: *\nDisallow: /", "SeoCoconBot").isAllowed(new URL("https://example.com/")), false);
-  assert.equal(parseRobots("User-agent: *\nDisallow:", "SeoCoconBot").isAllowed(new URL("https://example.com/")), true);
+  assert.equal(parseRobots("User-agent: *\nDisallow: /", "SeoTopicClustersBot").isAllowed(new URL("https://example.com/")), false);
+  assert.equal(parseRobots("User-agent: *\nDisallow:", "SeoTopicClustersBot").isAllowed(new URL("https://example.com/")), true);
 });
 
 test("tells public addresses from private ones", () => {

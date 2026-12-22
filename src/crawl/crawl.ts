@@ -255,9 +255,9 @@ async function readRobots(origin: URL, get: (url: URL) => Promise<FetchResult>):
     }
     // RFC 9309: a server error means that nothing may be crawled, a missing file that everything may.
     if (status >= 500) throw new Error(`robots.txt answers HTTP ${status}, so the site must not be crawled now`);
-    return parseRobots(status === 200 ? body : "", "SeoCoconBot");
+    return parseRobots(status === 200 ? body : "", "SeoTopicClustersBot");
   }
-  return parseRobots("", "SeoCoconBot");
+  return parseRobots("", "SeoTopicClustersBot");
 }
 
 function resolveUrl(link: string, base: string): string {

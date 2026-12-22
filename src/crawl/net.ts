@@ -4,7 +4,7 @@ import https from "node:https";
 import net from "node:net";
 import zlib from "node:zlib";
 
-export const USER_AGENT = "SeoCoconBot/1.0 (+https://github.com/7s4r/seo-cocon-mcp)";
+export const USER_AGENT = "SeoTopicClustersBot/1.0 (+https://github.com/7s4r/seo-topic-clusters)";
 
 export interface FetchResult {
   status: number;

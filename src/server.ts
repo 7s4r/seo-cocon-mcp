@@ -16,8 +16,8 @@ export interface ServerOptions {
 /** Build a fresh server with its tools, for any transport. */
 export function createServer({ crawl = true, fetcher }: ServerOptions = {}): McpServer {
   const server = new McpServer({
-    name: "seo-cocon-product-led",
-    version: "1.0.1",
+    name: "seo-topic-clusters-product-led",
+    version: "1.0.2",
   });
 
   // ---------------------------------------------------------------------------
