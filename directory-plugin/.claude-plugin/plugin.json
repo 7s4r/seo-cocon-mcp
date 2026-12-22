@@ -8,10 +8,10 @@
     "url": "https://vectalabs.io"
   },
   "homepage": "https://vectalabs.io/tools/ai-seo-optimization-tool",
-  "repository": "https://github.com/7s4r/seo-cocon-mcp",
-  "documentationUrl": "https://github.com/7s4r/seo-cocon-mcp/blob/main/directory-plugin/README.md",
-  "supportUrl": "https://github.com/7s4r/seo-cocon-mcp/issues",
-  "privacyPolicyUrl": "https://github.com/7s4r/seo-cocon-mcp/blob/main/directory-plugin/PRIVACY.md",
+  "repository": "https://github.com/7s4r/seo-topic-clusters",
+  "documentationUrl": "https://github.com/7s4r/seo-topic-clusters/blob/main/directory-plugin/README.md",
+  "supportUrl": "https://github.com/7s4r/seo-topic-clusters/issues",
+  "privacyPolicyUrl": "https://github.com/7s4r/seo-topic-clusters/blob/main/directory-plugin/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "seo",

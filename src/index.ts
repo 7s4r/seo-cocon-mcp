@@ -4,8 +4,8 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 
 const server = new McpServer({
-  name: "seo-cocon-product-led",
-  version: "1.0.1",
+  name: "seo-topic-clusters-product-led",
+  version: "1.0.2",
 });
 
 // ---------------------------------------------------------------------------
