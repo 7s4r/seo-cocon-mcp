@@ -1,0 +1,53 @@
+{
+  "name": "seo-cocon-mcp",
+  "version": "1.0.1",
+  "description": "MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "seo",
+    "product-led-growth",
+    "internal-linking",
+    "json-ld",
+    "structured-data",
+    "ai-seo",
+    "typescript"
+  ],
+  "homepage": "https://vectalabs.io/tools/ai-seo-optimization-tool",
+  "bugs": {
+    "url": "https://github.com/7s4r/seo-cocon-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/7s4r/seo-cocon-mcp.git"
+  },
+  "author": "VectaLabs (https://vectalabs.io)",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "seo-cocon-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build && chmod +x dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}
