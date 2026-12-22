@@ -56,8 +56,9 @@ This package was published as `seo-cocon-mcp` up to version 1.0.1. If you use th
 - `build_linking_matrix`: builds a hub to satellite internal linking matrix with varied anchors, sibling links and the forbidden anchors for the output language.
 - `generate_jsonld_bundle`: generates ready-to-paste JSON-LD blocks for an `Article`, a `BreadcrumbList` and an `FAQPage`.
 - `find_orphan_pages`: crawls a public site and compares its sitemap with its real internal links. Reports orphan pages with suggested pages to link from, pages cut off from the home page, broken internal links and sitemap errors.
+- `find_search_opportunities`: reads your own Google Search Console data. Reports queries close to the first page, results with a low click rate for their position, and queries where several of your pages compete. Local server only, see [Google Search Console](#google-search-console).
 
-The npm package runs the server locally over stdio and needs no API key. Only `find_orphan_pages` makes network calls, and only to the site you give it.
+The npm package runs the server locally over stdio and needs no API key, except for Search Console. Only two tools make network calls: `find_orphan_pages` to the site you give it, and `find_search_opportunities` to Google.
 
 ### How `find_orphan_pages` crawls
 
@@ -66,9 +67,26 @@ The npm package runs the server locally over stdio and needs no API key. Only `f
 - When the crawl stops before every known URL is visited, orphan pages are marked "to confirm".
 - It connects only to public addresses on the default ports, never to a private network.
 
+### Google Search Console
+
+`find_search_opportunities` signs in with a Google credentials file that stays on your computer. It asks for read-only access and is never offered by the hosted server.
+
+1. In [Google Cloud](https://console.cloud.google.com), create a project and enable the **Google Search Console API**.
+2. Create a service account in that project, with no role, then add a JSON key and download it. Keep this file private and out of any repository.
+3. In [Search Console](https://search.google.com/search-console), open **Settings > Users and permissions** and add the service account's email address with the **Restricted** permission.
+4. Give the path of the file to the server:
+
+```bash
+claude mcp add seo-topic-clusters --env GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json -- npx -y seo-topic-clusters
+```
+
+In a JSON configuration, add `"env": { "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/key.json" }` next to `args`.
+
+The tool reads up to 480 days of final data, which stops 3 days before today. Its results go to the AI assistant you use, like any other tool result.
+
 ## Hosted server (Vercel)
 
-The same tools can run as a remote MCP server over Streamable HTTP, for clients that only connect to a public URL. `api/mcp.ts` serves them at `/mcp`.
+The same tools, except Search Console, can run as a remote MCP server over Streamable HTTP, for clients that only connect to a public URL. `api/mcp.ts` serves them at `/mcp`.
 
 - **Deploy**: import this repository in Vercel. `vercel.json` holds the settings and no environment variable is needed.
 - **Site crawl**: `find_orphan_pages` is off on the hosted server, because the endpoint is public and anyone could use it to crawl other sites. Set `ENABLE_SITE_CRAWL=true` to turn it on, with a rate limit in the Vercel firewall.

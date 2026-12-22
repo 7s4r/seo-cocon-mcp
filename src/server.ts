@@ -4,6 +4,9 @@ import { analyze } from "./crawl/analyze.js";
 import { crawlSite } from "./crawl/crawl.js";
 import { createFetcher, type Fetcher } from "./crawl/net.js";
 import { renderReport } from "./crawl/report.js";
+import { findOpportunities } from "./search-console/analyze.js";
+import { resolveSite, type SearchConsole } from "./search-console/client.js";
+import { renderOpportunities } from "./search-console/report.js";
 
 const readOnly = (title: string) => ({ title, readOnlyHint: true, openWorldHint: false });
 
@@ -11,10 +14,12 @@ export interface ServerOptions {
   /** Offer find_orphan_pages, the only tool that makes network calls. */
   crawl?: boolean;
   fetcher?: Fetcher;
+  /** Search Console access. Off unless given: it reads the owner's credentials, so never offer it on a public server. */
+  searchConsole?: () => Promise<SearchConsole>;
 }
 
 /** Build a fresh server with its tools, for any transport. */
-export function createServer({ crawl = true, fetcher }: ServerOptions = {}): McpServer {
+export function createServer({ crawl = true, fetcher, searchConsole }: ServerOptions = {}): McpServer {
   const server = new McpServer({
     name: "seo-topic-clusters-product-led",
     version: "1.1.0",
@@ -214,6 +219,7 @@ Produce the full cartography in ${language}.`;
     }
   );
 
+  if (searchConsole) addSearchConsoleTool(server, searchConsole);
   if (!crawl) return server;
 
   // ---------------------------------------------------------------------------
@@ -242,4 +248,33 @@ Produce the full cartography in ${language}.`;
   );
 
   return server;
+}
+
+// ---------------------------------------------------------------------------
+// Tool 5: find_search_opportunities
+// ---------------------------------------------------------------------------
+function addSearchConsoleTool(server: McpServer, connect: () => Promise<SearchConsole>) {
+  server.tool(
+    "find_search_opportunities",
+    "Read a site's own Google Search Console data and report queries close to the first page, results with a low click rate for their position, and queries where several pages of the site compete. Needs the user's Google credentials. Read-only.",
+    {
+      site: z.string().optional().describe("Domain or Search Console property. Optional when the account has only one"),
+      days: z.number().int().min(7).max(480).default(90).describe("Length of the period, in days"),
+      minImpressions: z.number().int().min(1).default(20).describe("Ignore queries with fewer impressions over the period"),
+      excludeTerms: z.array(z.string().min(1)).default([]).describe("Ignore queries containing these words, such as the brand name"),
+      pageContains: z.string().optional().describe("Only pages whose URL contains this text, such as /guides/"),
+    },
+    { title: "Find search opportunities", readOnlyHint: true, openWorldHint: true },
+    async ({ site, days, minImpressions, excludeTerms, pageContains }) => {
+      try {
+        const api = await connect();
+        const property = resolveSite(site, await api.listSites());
+        const data = await api.readPerformance(property, days, pageContains);
+        const opportunities = findOpportunities(data.rows, { minImpressions, excludeTerms });
+        return { content: [{ type: "text", text: renderOpportunities(property, data, opportunities) }] };
+      } catch (error) {
+        return { isError: true, content: [{ type: "text", text: `Search Console could not be read: ${(error as Error).message}` }] };
+      }
+    }
+  );
 }

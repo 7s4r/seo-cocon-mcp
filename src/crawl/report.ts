@@ -1,13 +1,9 @@
 import type { Analysis, Orphan } from "./analyze.js";
 import type { CrawlResult, Page } from "./crawl.js";
+import { cell } from "../markdown.js";
 
 const MAX_ROWS = 50;
 
-/** Site text goes in table cells: keep it on one line and unable to break the table. */
-const cell = (text: string, max = 120) => {
-  const line = text.replace(/[|`<>\s]+/g, " ").trim();
-  return line.length > max ? `${line.slice(0, max - 1)}…` : line;
-};
 const link = (url: string) => cell(url, 300);
 const label = (page: Page) => cell(page.heading || page.title || "(no title)");
 
