@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { createVerify, generateKeyPairSync } from "node:crypto";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { createHash, createVerify, generateKeyPairSync } from "node:crypto";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
@@ -8,6 +8,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { findOpportunities } from "../dist/search-console/analyze.js";
 import { createSearchConsole, resolveSite } from "../dist/search-console/client.js";
+import { login } from "../dist/search-console/login.js";
 import { createServer } from "../dist/server.js";
 
 const { privateKey, publicKey } = generateKeyPairSync("rsa", {
@@ -69,7 +70,7 @@ test("signs in with an authorized user file", async () => {
 
 test("explains bad credentials without quoting them", async () => {
   const { request } = google(() => ({}));
-  await assert.rejects(createSearchConsole({ path: "", request }), /GOOGLE_APPLICATION_CREDENTIALS/);
+  await assert.rejects(createSearchConsole({ path: join(folder, "none.json"), request }), /no Google credentials/);
   for (const content of ["SECRET not json", { type: "service_account", client_email: "a", private_key: "SECRET" }, { type: "other", key: "SECRET" }]) {
     await assert.rejects(createSearchConsole({ path: await credentials(content), request }), (error) => !error.message.includes("SECRET"));
   }
@@ -156,8 +157,45 @@ test("the tool reports, and is offered only when Search Console is set up by the
   assert.match(content[0].text, /Total: 4 clicks, 400 impressions/);
   assert.match(content[0].text, /\| tax dates # x \| https:\/\/example\.com\/tax \| 9\.\d \| 300 \| 4 \|/);
 
-  const missing = await connect({ searchConsole: () => createSearchConsole({ path: "" }) });
+  const missing = await connect({ searchConsole: () => createSearchConsole({ path: join(folder, "none.json") }) });
   const failed = await missing.callTool({ name: "find_search_opportunities", arguments: {} });
   assert.equal(failed.isError, true);
   await Promise.all([plain, client, missing].map((c) => c.close()));
+});
+
+test("login signs in read-only and saves a private file the tool can use", async () => {
+  const client = await credentials({ installed: { client_id: "id", client_secret: "s" } });
+  const output = join(folder, "new", "google.json");
+  const calls = [];
+  let shown;
+  const request = async (url, init) => {
+    calls.push(init.body);
+    return Response.json({ refresh_token: "r" });
+  };
+  const show = async (address) => {
+    shown = new URL(address);
+    const back = shown.searchParams.get("redirect_uri");
+    assert.equal((await fetch(`${back}/?code=stolen&state=wrong`)).status, 404);
+    await fetch(`${back}/?code=c0de&state=${shown.searchParams.get("state")}`);
+  };
+  assert.equal(await login(client, { output, request, show }), output);
+  assert.equal(shown.searchParams.get("scope"), "https://www.googleapis.com/auth/webmasters.readonly");
+  assert.equal(calls[0].get("code"), "c0de");
+  assert.equal(createHash("sha256").update(calls[0].get("code_verifier")).digest("base64url"), shown.searchParams.get("code_challenge"));
+  if (process.platform !== "win32") assert.equal((await stat(output)).mode & 0o777, 0o600);
+  assert.equal(JSON.parse(await readFile(output, "utf8")).refresh_token, "r");
+
+  const { request: api } = google(() => ({}));
+  assert.deepEqual(await (await createSearchConsole({ path: output, request: api })).listSites(), []);
+});
+
+test("login explains a cancelled sign-in and a wrong file", async () => {
+  const client = await credentials({ installed: { client_id: "id", client_secret: "s" } });
+  const show = (address) => {
+    const { searchParams } = new URL(address);
+    fetch(`${searchParams.get("redirect_uri")}/?error=access_denied&state=${searchParams.get("state")}`);
+  };
+  await assert.rejects(login(client, { output: join(folder, "x.json"), show }), /cancelled/);
+  await assert.rejects(login(await credentials(serviceAccount)), /Desktop app/);
+  await assert.rejects(login(undefined), /path of your OAuth client file/);
 });
