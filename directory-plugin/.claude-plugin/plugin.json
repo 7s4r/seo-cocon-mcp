@@ -1,7 +1,7 @@
 {
   "name": "seo-topic-clusters",
   "displayName": "SEO Topic Clusters",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Product-led SEO skill: keyword mapping by funnel stage, article templates, internal linking matrix and JSON-LD structured data.",
   "author": {
     "name": "VectaLabs",
@@ -11,7 +11,7 @@
   "repository": "https://github.com/7s4r/seo-topic-clusters",
   "documentationUrl": "https://github.com/7s4r/seo-topic-clusters/blob/main/directory-plugin/README.md",
   "supportUrl": "https://github.com/7s4r/seo-topic-clusters/issues",
-  "privacyPolicyUrl": "https://github.com/7s4r/seo-topic-clusters/blob/main/directory-plugin/PRIVACY.md",
+  "privacyPolicyUrl": "https://github.com/7s4r/seo-topic-clusters/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "seo",
