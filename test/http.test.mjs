@@ -80,3 +80,14 @@ test("answers GET and DELETE with 405", async () => {
     assert.equal(response.headers.get("allow"), "POST");
   }
 });
+
+test("offers the site crawl over HTTP only when it is enabled", async () => {
+  const names = async () => (await withClient((c) => c.listTools())).tools.map((t) => t.name);
+  assert.ok(!(await names()).includes("find_orphan_pages"));
+  process.env.ENABLE_SITE_CRAWL = "true";
+  try {
+    assert.ok((await names()).includes("find_orphan_pages"));
+  } finally {
+    delete process.env.ENABLE_SITE_CRAWL;
+  }
+});

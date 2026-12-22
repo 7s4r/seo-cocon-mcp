@@ -5,7 +5,7 @@
 
 MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.
 
-Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) three tools to structure a site around one pillar topic.
+Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) tools to structure a site around one pillar topic.
 
 The repository also holds the **Claude skill** `seo-topic-clusters-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
 
@@ -55,14 +55,23 @@ This package was published as `seo-cocon-mcp` up to version 1.0.1. If you use th
 - `map_seo_funnel`: builds a funnel cartography for a domain and pillar topic (informational, transactional, urgency stages; national or local scope; output language `fr`, `en` or `fr+en`).
 - `build_linking_matrix`: builds a hub to satellite internal linking matrix with varied anchors, sibling links and the forbidden anchors for the output language.
 - `generate_jsonld_bundle`: generates ready-to-paste JSON-LD blocks for an `Article`, a `BreadcrumbList` and an `FAQPage`.
+- `find_orphan_pages`: crawls a public site and compares its sitemap with its real internal links. Reports orphan pages with suggested pages to link from, pages cut off from the home page, broken internal links and sitemap errors.
 
-The npm package runs the server locally over stdio. It needs no API key and makes no network call.
+The npm package runs the server locally over stdio and needs no API key. Only `find_orphan_pages` makes network calls, and only to the site you give it.
+
+### How `find_orphan_pages` crawls
+
+- It identifies itself as `SeoTopicClustersBot`, follows `robots.txt` (including `Crawl-delay`) and visits up to 150 pages by default, 500 at most, within 45 seconds.
+- It reads HTML links only and does not run JavaScript, so links added by scripts are not seen.
+- When the crawl stops before every known URL is visited, orphan pages are marked "to confirm".
+- It connects only to public addresses on the default ports, never to a private network.
 
 ## Hosted server (Vercel)
 
 The same tools can run as a remote MCP server over Streamable HTTP, for clients that only connect to a public URL. `api/mcp.ts` serves them at `/mcp`.
 
 - **Deploy**: import this repository in Vercel. `vercel.json` holds the settings and no environment variable is needed.
+- **Site crawl**: `find_orphan_pages` is off on the hosted server, because the endpoint is public and anyone could use it to crawl other sites. Set `ENABLE_SITE_CRAWL=true` to turn it on, with a rate limit in the Vercel firewall.
 - **Connect**: add `https://<your-domain>/mcp` as a custom connector in Claude, or run `claude mcp add --transport http seo-topic-clusters https://<your-domain>/mcp`.
 - **Data**: the endpoint has no sign-in and no session. It processes each request in memory, and its code neither stores nor logs tool inputs. The hosting provider may keep request metadata such as IP addresses.
 
