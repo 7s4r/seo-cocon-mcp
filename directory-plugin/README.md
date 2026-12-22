@@ -12,13 +12,13 @@ A Claude skill for product-led SEO. Give it a domain and a pillar topic, and it 
 
 ## Example prompts
 
-- "Map the SEO funnel for example.com on the topic of tax filing, in English."
+- "Map the SEO funnel for my site on the topic of tax filing, in English."
 - "Build the internal linking matrix for these ten articles."
 - "Generate the JSON-LD for this guide and its FAQ."
 
 ## Privacy
 
-The plugin contains instructions only. It runs no code, starts no server and sends no data to VectaLabs. See the [privacy policy](./PRIVACY.md).
+The plugin contains instructions only. It runs no code, starts no server and sends no data to VectaLabs. See the [privacy policy](https://github.com/7s4r/seo-topic-clusters/blob/main/PRIVACY.md).
 
 ## Support
 
