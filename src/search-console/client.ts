@@ -1,9 +1,13 @@
 import { createSign } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
 
 const API = "https://www.googleapis.com/webmasters/v3";
-const TOKEN_URL = "https://oauth2.googleapis.com/token";
-const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
+export const TOKEN_URL = "https://oauth2.googleapis.com/token";
+export const SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
+/** Written by the login command. */
+export const DEFAULT_CREDENTIALS = join(homedir(), ".config", "seo-topic-clusters", "google.json");
 const TIMEOUT_MS = 20_000;
 const PAGE_ROWS = 25_000;
 const MAX_ROWS = 50_000;
@@ -56,7 +60,7 @@ interface ApiRow {
 }
 
 export async function createSearchConsole({
-  path = process.env.GOOGLE_APPLICATION_CREDENTIALS,
+  path = process.env.GOOGLE_APPLICATION_CREDENTIALS || DEFAULT_CREDENTIALS,
   request = fetch,
   now = Date.now,
 }: { path?: string; request?: typeof fetch; now?: () => number } = {}): Promise<SearchConsole> {
@@ -147,17 +151,18 @@ export function resolveSite(input: string | undefined, sites: Site[]): string {
   throw new Error(`${matches.length > 1 ? "several properties match" : "no property matches"} "${input}". ${choices}`);
 }
 
-async function readCredentials(path: string | undefined): Promise<Credentials> {
-  if (!path) {
-    throw new Error(
-      "no credentials. Set GOOGLE_APPLICATION_CREDENTIALS to the path of a Google credentials file. Setup steps: https://github.com/7s4r/seo-topic-clusters#google-search-console"
-    );
+async function readCredentials(path: string): Promise<Credentials> {
+  let content: string;
+  try {
+    content = await readFile(path, "utf8");
+  } catch {
+    throw new Error(`no Google credentials at ${path}. Setup steps: https://github.com/7s4r/seo-topic-clusters#google-search-console`);
   }
   try {
-    return JSON.parse(await readFile(path, "utf8")) as Credentials;
+    return JSON.parse(content) as Credentials;
   } catch {
     // The original error may quote the file, so it is left out.
-    throw new Error("the file named by GOOGLE_APPLICATION_CREDENTIALS could not be read as JSON.");
+    throw new Error("the Google credentials file is not valid JSON.");
   }
 }
 

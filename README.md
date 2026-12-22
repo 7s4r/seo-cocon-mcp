@@ -69,18 +69,22 @@ The npm package runs the server locally over stdio and needs no API key, except 
 
 ### Google Search Console
 
-`find_search_opportunities` signs in with a Google credentials file that stays on your computer. It asks for read-only access and is never offered by the hosted server.
+`find_search_opportunities` signs in with your own Google account. It asks only to read Search Console, keeps the sign-in on your computer, and is never offered by the hosted server.
 
 1. In [Google Cloud](https://console.cloud.google.com), create a project and enable the **Google Search Console API**.
-2. Create a service account in that project, with no role, then add a JSON key and download it. Keep this file private and out of any repository.
-3. In [Search Console](https://search.google.com/search-console), open **Settings > Users and permissions** and add the service account's email address with the **Restricted** permission.
-4. Give the path of the file to the server:
+2. Set up the OAuth consent screen (**Google Auth Platform**) with the audience **External**, then publish the app. While it stays in testing, Google ends your sign-in after 7 days.
+3. Create an OAuth client of type **Desktop app** and download its JSON file. Keep it private and out of any repository.
+4. Sign in, then open the address it prints:
 
 ```bash
-claude mcp add seo-topic-clusters --env GOOGLE_APPLICATION_CREDENTIALS=/path/to/key.json -- npx -y seo-topic-clusters
+npx -y seo-topic-clusters login /path/to/client.json
 ```
 
-In a JSON configuration, add `"env": { "GOOGLE_APPLICATION_CREDENTIALS": "/path/to/key.json" }` next to `args`.
+Google warns that the app is not verified: it is the one you just created. Use the account that has access to your Search Console properties.
+
+The sign-in is saved in `~/.config/seo-topic-clusters/google.json`. To remove it, delete that file and revoke the access in your [Google account](https://myaccount.google.com/connections).
+
+A service account key also works: set `GOOGLE_APPLICATION_CREDENTIALS` to its path. Since April 2026, many people report that Search Console refuses to add new service accounts ("email not found").
 
 The tool reads up to 480 days of final data, which stops 3 days before today. Its results go to the AI assistant you use, like any other tool result.
 
