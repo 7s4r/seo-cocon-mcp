@@ -1,6 +1,6 @@
 {
-  "name": "seo-cocon",
-  "displayName": "SEO Cocon",
+  "name": "seo-topic-clusters",
+  "displayName": "SEO Topic Clusters",
   "version": "1.0.0",
   "description": "Product-led SEO skill: keyword mapping by funnel stage, article templates, internal linking matrix and JSON-LD structured data.",
   "author": {
@@ -15,6 +15,7 @@
   "license": "MIT",
   "keywords": [
     "seo",
+    "topic-clusters",
     "product-led-growth",
     "internal-linking",
     "json-ld",

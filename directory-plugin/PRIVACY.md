@@ -1,8 +1,8 @@
-# Privacy policy: SEO Cocon plugin
+# Privacy policy: SEO Topic Clusters plugin
 
 Last updated: 22 December 2026
 
-This policy covers the `seo-cocon` plugin for Claude, published by VectaLabs. It does not cover the separate `seo-cocon-mcp` server or the vectalabs.io website.
+This policy covers the `seo-topic-clusters` plugin for Claude, published by VectaLabs. It does not cover the separate `seo-cocon-mcp` server or the vectalabs.io website.
 
 ## Data we collect
 
