@@ -9,6 +9,17 @@ Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/
 
 The repository also holds the **Claude skill** `seo-cocon-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
 
+## Claude Code plugin (MCP server + skill)
+
+This repository is also a Claude Code plugin marketplace. Install both the MCP server and the `seo-cocon-product-led` skill in one step:
+
+```
+/plugin marketplace add 7s4r/seo-cocon-mcp
+/plugin install seo-cocon-mcp@seo-cocon-mcp
+```
+
+The plugin declares the local MCP server in `.mcp.json` (pinned to the npm release) and loads `SKILL.md` at the repository root as a skill. In Claude Code, the tools appear as `plugin:seo-cocon-mcp:seo-cocon-mcp`.
+
 ## Install in your MCP client
 
 Add this entry to your MCP configuration, then restart the client:
@@ -49,7 +60,8 @@ The server speaks stdio only. It needs no API key and makes no network call.
 
 `SKILL.md` contains the complete method: keyword mapping by funnel, product-led article template, hub and spoke internal linking matrix with anchor governance, JSON-LD rules and a QA checklist. Market-agnostic and multilingual (FR/EN).
 
-- **Claude Code**:
+- **Claude Code plugin**: see the section above, which installs the skill and the MCP server together.
+- **Claude Code manual**:
 
 ```bash
 git clone https://github.com/7s4r/seo-cocon-mcp.git .claude/skills/seo-cocon-product-led

@@ -1,0 +1,20 @@
+{
+  "name": "seo-cocon-mcp",
+  "description": "SEO Cocon: Claude plugin with the product-led SEO MCP server and skill",
+  "owner": {
+    "name": "VectaLabs",
+    "url": "https://vectalabs.io"
+  },
+  "plugins": [
+    {
+      "name": "seo-cocon-mcp",
+      "source": "./",
+      "description": "MCP server and skill for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.",
+      "version": "1.0.1",
+      "author": {
+        "name": "VectaLabs",
+        "url": "https://vectalabs.io"
+      }
+    }
+  ]
+}
