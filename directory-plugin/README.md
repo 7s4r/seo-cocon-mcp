@@ -18,7 +18,11 @@ A Claude skill for product-led SEO. Give it a domain and a pillar topic, and it 
 
 ## Privacy
 
-The plugin contains instructions only. It runs no code, starts no server and sends no data to VectaLabs.
+The plugin contains instructions only. It runs no code, starts no server and sends no data to VectaLabs. See the [privacy policy](./PRIVACY.md).
+
+## Support
+
+Report a problem or ask a question in the [issue tracker](https://github.com/7s4r/seo-cocon-mcp/issues). Issues are public, so leave out confidential information.
 
 ## License
 
