@@ -1,0 +1,14 @@
+{
+  "name": "seo-cocon",
+  "displayName": "SEO Cocon",
+  "version": "1.0.0",
+  "description": "Product-led SEO skill: keyword mapping by funnel stage, article templates, internal linking matrix and JSON-LD structured data.",
+  "author": {
+    "name": "VectaLabs",
+    "url": "https://vectalabs.io"
+  },
+  "homepage": "https://vectalabs.io/tools/ai-seo-optimization-tool",
+  "repository": "https://github.com/7s4r/seo-cocon-mcp",
+  "license": "MIT",
+  "keywords": ["seo", "product-led-growth", "internal-linking", "json-ld", "structured-data", "content-strategy"]
+}
