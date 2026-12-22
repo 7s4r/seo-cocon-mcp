@@ -1,5 +1,5 @@
 ---
-name: seo-cocon-product-led
+name: seo-topic-clusters-product-led
 description: Market-agnostic, multilingual (FR/EN and extendable) Product-Led SEO topical authority skill. Use to map keywords by conversion funnel (informational, transactional, urgent), draft structured SEO articles with natural product placement, build hub-and-spoke internal linking matrices with exact/varied anchors, and generate JSON-LD schemas (Article, BreadcrumbList, FAQPage) adapted to any country or legal framework.
 ---
 

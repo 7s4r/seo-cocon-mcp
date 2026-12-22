@@ -2,7 +2,7 @@
 
 Last updated: 22 December 2026
 
-This policy covers the `seo-topic-clusters` plugin for Claude, published by VectaLabs. It does not cover the separate `seo-cocon-mcp` server or the vectalabs.io website.
+This policy covers the `seo-topic-clusters` plugin for Claude, published by VectaLabs. It does not cover the separate MCP server published on npm under the same name, or the vectalabs.io website.
 
 ## Data we collect
 
@@ -14,7 +14,7 @@ What you type and share while using the plugin is processed by Anthropic under y
 
 ## Support requests
 
-Support takes place in the public [GitHub issue tracker](https://github.com/7s4r/seo-cocon-mcp/issues). What you post there is visible to everyone and is handled by GitHub under its own privacy policy. Leave out personal or confidential information.
+Support takes place in the public [GitHub issue tracker](https://github.com/7s4r/seo-topic-clusters/issues). What you post there is visible to everyone and is handled by GitHub under its own privacy policy. Leave out personal or confidential information.
 
 ## Changes
 
@@ -22,4 +22,4 @@ If the plugin changes in a way that affects this policy, we will update this pag
 
 ## Contact
 
-Open an issue in the [issue tracker](https://github.com/7s4r/seo-cocon-mcp/issues).
+Open an issue in the [issue tracker](https://github.com/7s4r/seo-topic-clusters/issues).

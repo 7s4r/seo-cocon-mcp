@@ -22,7 +22,7 @@ The plugin contains instructions only. It runs no code, starts no server and sen
 
 ## Support
 
-Report a problem or ask a question in the [issue tracker](https://github.com/7s4r/seo-cocon-mcp/issues). Issues are public, so leave out confidential information.
+Report a problem or ask a question in the [issue tracker](https://github.com/7s4r/seo-topic-clusters/issues). Issues are public, so leave out confidential information.
 
 ## License
 

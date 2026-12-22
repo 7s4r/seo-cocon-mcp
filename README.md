@@ -48,6 +48,8 @@ npm install -g seo-topic-clusters
 seo-topic-clusters
 ```
 
+This package was published as `seo-cocon-mcp` up to version 1.0.1. If you use the old name, replace it with `seo-topic-clusters` in your configuration.
+
 ## Tools
 
 - `map_seo_funnel`: builds a funnel cartography for a domain and pillar topic (informational, transactional, urgency stages; national or local scope; output language `fr`, `en` or `fr+en`).
@@ -97,7 +99,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/index.js
 
 ## Publishing
 
-Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.2`; the workflow builds, tests the package and publishes it.
+Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.3`; the workflow builds, tests the package and publishes it.
 
 For a manual publish:
 
