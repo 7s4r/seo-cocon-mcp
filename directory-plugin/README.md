@@ -1,4 +1,4 @@
-# SEO Cocon
+# SEO Topic Clusters
 
 A Claude skill for product-led SEO. Give it a domain and a pillar topic, and it structures a full topic cluster around them, in French, English or both, for any market.
 
