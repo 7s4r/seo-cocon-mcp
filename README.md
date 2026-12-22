@@ -1,24 +1,24 @@
-# seo-cocon-mcp
+# seo-topic-clusters
 
-[![npm version](https://img.shields.io/npm/v/seo-cocon-mcp.svg)](https://www.npmjs.com/package/seo-cocon-mcp)
-[![license](https://img.shields.io/npm/l/seo-cocon-mcp.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/seo-topic-clusters.svg)](https://www.npmjs.com/package/seo-topic-clusters)
+[![license](https://img.shields.io/npm/l/seo-topic-clusters.svg)](./LICENSE)
 
 MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.
 
 Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) three tools to structure a site around one pillar topic.
 
-The repository also holds the **Claude skill** `seo-cocon-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
+The repository also holds the **Claude skill** `seo-topic-clusters-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
 
 ## Claude Code plugin (MCP server + skill)
 
-This repository is also a Claude Code plugin marketplace. Install both the MCP server and the `seo-cocon-product-led` skill in one step:
+This repository is also a Claude Code plugin marketplace. Install both the MCP server and the `seo-topic-clusters-product-led` skill in one step:
 
 ```
-/plugin marketplace add 7s4r/seo-cocon-mcp
-/plugin install seo-cocon-mcp@seo-cocon-mcp
+/plugin marketplace add 7s4r/seo-topic-clusters
+/plugin install seo-topic-clusters@seo-topic-clusters
 ```
 
-The plugin declares the local MCP server in `.mcp.json` (pinned to the npm release) and loads `SKILL.md` at the repository root as a skill. In Claude Code, the tools appear as `plugin:seo-cocon-mcp:seo-cocon-mcp`.
+The plugin declares the local MCP server in `.mcp.json` (pinned to the npm release) and loads `SKILL.md` at the repository root as a skill. In Claude Code, the tools appear as `plugin:seo-topic-clusters:seo-topic-clusters`.
 
 ## Install in your MCP client
 
@@ -27,9 +27,9 @@ Add this entry to your MCP configuration, then restart the client:
 ```json
 {
   "mcpServers": {
-    "seo-cocon-product-led": {
+    "seo-topic-clusters-product-led": {
       "command": "npx",
-      "args": ["-y", "seo-cocon-mcp"]
+      "args": ["-y", "seo-topic-clusters"]
     }
   }
 }
@@ -38,14 +38,14 @@ Add this entry to your MCP configuration, then restart the client:
 Where to put it:
 
 - **Claude Desktop**: `claude_desktop_config.json`
-- **Claude Code**: `claude mcp add seo-cocon-mcp -- npx -y seo-cocon-mcp`
+- **Claude Code**: `claude mcp add seo-topic-clusters -- npx -y seo-topic-clusters`
 - **Cursor**: `.cursor/mcp.json`
 
 Or install it globally:
 
 ```bash
-npm install -g seo-cocon-mcp
-seo-cocon-mcp
+npm install -g seo-topic-clusters
+seo-topic-clusters
 ```
 
 ## Tools
@@ -56,7 +56,7 @@ seo-cocon-mcp
 
 The server speaks stdio only. It needs no API key and makes no network call.
 
-## Claude skill: `seo-cocon-product-led`
+## Claude skill: `seo-topic-clusters-product-led`
 
 `SKILL.md` contains the complete method: keyword mapping by funnel, product-led article template, hub and spoke internal linking matrix with anchor governance, JSON-LD rules and a QA checklist. Market-agnostic and multilingual (FR/EN).
 
@@ -64,12 +64,12 @@ The server speaks stdio only. It needs no API key and makes no network call.
 - **Claude Code manual**:
 
 ```bash
-git clone https://github.com/7s4r/seo-cocon-mcp.git .claude/skills/seo-cocon-product-led
+git clone https://github.com/7s4r/seo-topic-clusters.git .claude/skills/seo-topic-clusters-product-led
 ```
 
-Or copy only `SKILL.md` into `.claude/skills/seo-cocon-product-led/SKILL.md`.
+Or copy only `SKILL.md` into `.claude/skills/seo-topic-clusters-product-led/SKILL.md`.
 
-- **Cursor**: copy `SKILL.md` into `.cursor/rules/seo-cocon-product-led.mdc` and set the frontmatter to `description: ...` and `alwaysApply: false`.
+- **Cursor**: copy `SKILL.md` into `.cursor/rules/seo-topic-clusters-product-led.mdc` and set the frontmatter to `description: ...` and `alwaysApply: false`.
 - **ChatGPT (Custom GPT)**: paste `SKILL.md` into Instructions or upload it under Knowledge.
 - **Claude.ai / Grok**: paste `SKILL.md` as the first message, then send your project brief.
 
