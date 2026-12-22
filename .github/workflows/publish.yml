@@ -26,8 +26,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build
-        run: npm run build
+      - name: Build and test
+        run: npm test
 
       - name: Check the package contents
         run: npm pack --dry-run

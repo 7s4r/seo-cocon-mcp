@@ -18,6 +18,8 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
     sessionIdGenerator: undefined,
     enableJsonResponse: true,
   });
-  await createServer().connect(transport);
+  // Off by default: on a public endpoint, anyone could make this host crawl other sites.
+  const crawl = process.env.ENABLE_SITE_CRAWL === "true";
+  await createServer({ crawl }).connect(transport);
   return transport.handleRequest(request);
 }

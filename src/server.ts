@@ -1,13 +1,23 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
+import { analyze } from "./crawl/analyze.js";
+import { crawlSite } from "./crawl/crawl.js";
+import { createFetcher, type Fetcher } from "./crawl/net.js";
+import { renderReport } from "./crawl/report.js";
 
 const readOnly = (title: string) => ({ title, readOnlyHint: true, openWorldHint: false });
 
-/** Build a fresh server with the three tools, for any transport. */
-export function createServer(): McpServer {
+export interface ServerOptions {
+  /** Offer find_orphan_pages, the only tool that makes network calls. */
+  crawl?: boolean;
+  fetcher?: Fetcher;
+}
+
+/** Build a fresh server with its tools, for any transport. */
+export function createServer({ crawl = true, fetcher }: ServerOptions = {}): McpServer {
   const server = new McpServer({
     name: "seo-topic-clusters-product-led",
-    version: "1.0.2",
+    version: "1.1.0",
   });
 
   // ---------------------------------------------------------------------------
@@ -201,6 +211,33 @@ Produce the full cartography in ${language}.`;
       ].join("\n");
 
       return { content: [{ type: "text", text: bundle }] };
+    }
+  );
+
+  if (!crawl) return server;
+
+  // ---------------------------------------------------------------------------
+  // Tool 4: find_orphan_pages
+  // ---------------------------------------------------------------------------
+  server.tool(
+    "find_orphan_pages",
+    "Crawl a public website and compare its sitemap with its real internal links. Reports orphan pages, pages cut off from the home page, broken internal links and sitemap errors, and suggests pages to link from. Respects robots.txt and does not run JavaScript.",
+    {
+      url: z.string().url().describe("Any URL of the site to audit"),
+      maxPages: z.number().int().min(1).max(500).default(150).describe("Most pages to visit"),
+      sitemapUrl: z.string().url().optional().describe("Sitemap URL, when robots.txt does not declare it"),
+    },
+    { title: "Find orphan pages", readOnlyHint: true, openWorldHint: true },
+    async ({ url, maxPages, sitemapUrl }) => {
+      try {
+        const result = await crawlSite(url, { fetcher: fetcher ?? createFetcher(), maxPages, sitemapUrl });
+        if (result.blocked.has(result.home)) throw new Error("robots.txt does not allow crawling the home page");
+        const failure = result.failed.get(result.home);
+        if (failure) throw new Error(`the home page could not be read (${failure})`);
+        return { content: [{ type: "text", text: renderReport(result, analyze(result)) }] };
+      } catch (error) {
+        return { isError: true, content: [{ type: "text", text: `The site could not be audited: ${(error as Error).message}.` }] };
+      }
     }
   );
 
