@@ -7,6 +7,8 @@ MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON
 
 Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) three tools to structure a site around one pillar topic.
 
+The repository also holds the **Claude skill** `seo-cocon-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
+
 ## Install in your MCP client
 
 Add this entry to your MCP configuration, then restart the client:
@@ -43,6 +45,24 @@ seo-cocon-mcp
 
 The server speaks stdio only. It needs no API key and makes no network call.
 
+## Claude skill: `seo-cocon-product-led`
+
+`SKILL.md` contains the complete method: keyword mapping by funnel, product-led article template, hub and spoke internal linking matrix with anchor governance, JSON-LD rules and a QA checklist. Market-agnostic and multilingual (FR/EN).
+
+- **Claude Code**:
+
+```bash
+git clone https://github.com/7s4r/seo-cocon-mcp.git .claude/skills/seo-cocon-product-led
+```
+
+Or copy only `SKILL.md` into `.claude/skills/seo-cocon-product-led/SKILL.md`.
+
+- **Cursor**: copy `SKILL.md` into `.cursor/rules/seo-cocon-product-led.mdc` and set the frontmatter to `description: ...` and `alwaysApply: false`.
+- **ChatGPT (Custom GPT)**: paste `SKILL.md` into Instructions or upload it under Knowledge.
+- **Claude.ai / Grok**: paste `SKILL.md` as the first message, then send your project brief.
+
+The MCP tools above cover the same workflow step by step.
+
 ## Development
 
 ```bash
@@ -59,7 +79,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/index.js
 
 ## Publishing
 
-Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.1`; the workflow builds, tests the package and publishes it.
+Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.2`; the workflow builds, tests the package and publishes it.
 
 For a manual publish:
 
