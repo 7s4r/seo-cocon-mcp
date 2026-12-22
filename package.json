@@ -1,6 +1,6 @@
 {
-  "name": "seo-cocon-mcp",
-  "version": "1.0.1",
+  "name": "seo-topic-clusters",
+  "version": "1.0.2",
   "description": "MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.",
   "keywords": [
     "mcp",
@@ -16,18 +16,18 @@
   ],
   "homepage": "https://vectalabs.io/tools/ai-seo-optimization-tool",
   "bugs": {
-    "url": "https://github.com/7s4r/seo-cocon-mcp/issues"
+    "url": "https://github.com/7s4r/seo-topic-clusters/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/7s4r/seo-cocon-mcp.git"
+    "url": "git+https://github.com/7s4r/seo-topic-clusters.git"
   },
   "author": "VectaLabs (https://vectalabs.io)",
   "license": "MIT",
   "private": false,
   "type": "module",
   "bin": {
-    "seo-cocon-mcp": "dist/index.js"
+    "seo-topic-clusters": "dist/index.js"
   },
   "files": [
     "dist",

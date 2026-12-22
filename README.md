@@ -1,24 +1,24 @@
-# seo-cocon-mcp
+# seo-topic-clusters
 
-[![npm version](https://img.shields.io/npm/v/seo-cocon-mcp.svg)](https://www.npmjs.com/package/seo-cocon-mcp)
-[![license](https://img.shields.io/npm/l/seo-cocon-mcp.svg)](./LICENSE)
+[![npm version](https://img.shields.io/npm/v/seo-topic-clusters.svg)](https://www.npmjs.com/package/seo-topic-clusters)
+[![license](https://img.shields.io/npm/l/seo-topic-clusters.svg)](./LICENSE)
 
 MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.
 
 Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) three tools to structure a site around one pillar topic.
 
-The repository also holds the **Claude skill** `seo-cocon-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
+The repository also holds the **Claude skill** `seo-topic-clusters-product-led` (`SKILL.md`): the full method behind the tools, usable on its own in any AI assistant.
 
 ## Claude Code plugin (MCP server + skill)
 
-This repository is also a Claude Code plugin marketplace. Install both the MCP server and the `seo-cocon-product-led` skill in one step:
+This repository is also a Claude Code plugin marketplace. Install both the MCP server and the `seo-topic-clusters-product-led` skill in one step:
 
 ```
-/plugin marketplace add 7s4r/seo-cocon-mcp
-/plugin install seo-cocon-mcp@seo-cocon-mcp
+/plugin marketplace add 7s4r/seo-topic-clusters
+/plugin install seo-topic-clusters@seo-topic-clusters
 ```
 
-The plugin declares the local MCP server in `.mcp.json` (pinned to the npm release) and loads `SKILL.md` at the repository root as a skill. In Claude Code, the tools appear as `plugin:seo-cocon-mcp:seo-cocon-mcp`.
+The plugin declares the local MCP server in `.mcp.json` (pinned to the npm release) and loads `SKILL.md` at the repository root as a skill. In Claude Code, the tools appear as `plugin:seo-topic-clusters:seo-topic-clusters`.
 
 ## Install in your MCP client
 
@@ -27,9 +27,9 @@ Add this entry to your MCP configuration, then restart the client:
 ```json
 {
   "mcpServers": {
-    "seo-cocon-product-led": {
+    "seo-topic-clusters-product-led": {
       "command": "npx",
-      "args": ["-y", "seo-cocon-mcp"]
+      "args": ["-y", "seo-topic-clusters"]
     }
   }
 }
@@ -38,15 +38,17 @@ Add this entry to your MCP configuration, then restart the client:
 Where to put it:
 
 - **Claude Desktop**: `claude_desktop_config.json`
-- **Claude Code**: `claude mcp add seo-cocon-mcp -- npx -y seo-cocon-mcp`
+- **Claude Code**: `claude mcp add seo-topic-clusters -- npx -y seo-topic-clusters`
 - **Cursor**: `.cursor/mcp.json`
 
 Or install it globally:
 
 ```bash
-npm install -g seo-cocon-mcp
-seo-cocon-mcp
+npm install -g seo-topic-clusters
+seo-topic-clusters
 ```
+
+This package was published as `seo-cocon-mcp` up to version 1.0.1. If you use the old name, replace it with `seo-topic-clusters` in your configuration.
 
 ## Tools
 
@@ -61,12 +63,12 @@ The npm package runs the server locally over stdio. It needs no API key and make
 The same tools can run as a remote MCP server over Streamable HTTP, for clients that only connect to a public URL. `api/mcp.ts` serves them at `/mcp`.
 
 - **Deploy**: import this repository in Vercel. `vercel.json` holds the settings and no environment variable is needed.
-- **Connect**: add `https://<your-domain>/mcp` as a custom connector in Claude, or run `claude mcp add --transport http seo-cocon https://<your-domain>/mcp`.
+- **Connect**: add `https://<your-domain>/mcp` as a custom connector in Claude, or run `claude mcp add --transport http seo-topic-clusters https://<your-domain>/mcp`.
 - **Data**: the endpoint has no sign-in and no session. It processes each request in memory, and its code neither stores nor logs tool inputs. The hosting provider may keep request metadata such as IP addresses.
 
 Check a deployment with `npm run build`, then `MCP_URL=https://<your-domain>/mcp node --test test/http.test.mjs`.
 
-## Claude skill: `seo-cocon-product-led`
+## Claude skill: `seo-topic-clusters-product-led`
 
 `SKILL.md` contains the complete method: keyword mapping by funnel, product-led article template, hub and spoke internal linking matrix with anchor governance, JSON-LD rules and a QA checklist. Market-agnostic and multilingual (FR/EN).
 
@@ -74,16 +76,22 @@ Check a deployment with `npm run build`, then `MCP_URL=https://<your-domain>/mcp
 - **Claude Code manual**:
 
 ```bash
-git clone https://github.com/7s4r/seo-cocon-mcp.git .claude/skills/seo-cocon-product-led
+git clone https://github.com/7s4r/seo-topic-clusters.git .claude/skills/seo-topic-clusters-product-led
 ```
 
-Or copy only `SKILL.md` into `.claude/skills/seo-cocon-product-led/SKILL.md`.
+Or copy only `SKILL.md` into `.claude/skills/seo-topic-clusters-product-led/SKILL.md`.
 
-- **Cursor**: copy `SKILL.md` into `.cursor/rules/seo-cocon-product-led.mdc` and set the frontmatter to `description: ...` and `alwaysApply: false`.
+- **Cursor**: copy `SKILL.md` into `.cursor/rules/seo-topic-clusters-product-led.mdc` and set the frontmatter to `description: ...` and `alwaysApply: false`.
 - **ChatGPT (Custom GPT)**: paste `SKILL.md` into Instructions or upload it under Knowledge.
 - **Claude.ai / Grok**: paste `SKILL.md` as the first message, then send your project brief.
 
 The MCP tools above cover the same workflow step by step.
+
+## Claude directory plugin
+
+`directory-plugin/` holds `seo-topic-clusters` (SEO Topic Clusters), the skill-only plugin submitted to Claude's plugin directory, which accepts local MCP servers only from Verified organizations. Submit it with `directory-plugin` as the plugin path.
+
+Its `SKILL.md` is a copy of the one at the repository root, except for the `name` line: when you edit one, make the same change in the other and raise the version in `directory-plugin/.claude-plugin/plugin.json`.
 
 ## Development
 
@@ -102,7 +110,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/index.js
 
 ## Publishing
 
-Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.2`; the workflow builds, tests the package and publishes it.
+Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.3`; the workflow builds, tests the package and publishes it.
 
 For a manual publish:
 

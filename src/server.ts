@@ -6,8 +6,8 @@ const readOnly = (title: string) => ({ title, readOnlyHint: true, openWorldHint:
 /** Build a fresh server with the three tools, for any transport. */
 export function createServer(): McpServer {
   const server = new McpServer({
-    name: "seo-cocon-product-led",
-    version: "1.0.1",
+    name: "seo-topic-clusters-product-led",
+    version: "1.0.2",
   });
 
   // ---------------------------------------------------------------------------
