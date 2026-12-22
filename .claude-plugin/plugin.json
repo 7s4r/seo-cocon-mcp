@@ -1,8 +1,8 @@
 {
   "name": "seo-topic-clusters",
   "displayName": "SEO Topic Clusters",
-  "version": "1.0.2",
-  "description": "MCP server and Claude skill for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.",
+  "version": "1.1.0",
+  "description": "MCP server and Claude skill for product-led SEO: funnel mapping, internal linking matrix, JSON-LD bundles and orphan page detection.",
   "author": {
     "name": "VectaLabs",
     "url": "https://vectalabs.io"

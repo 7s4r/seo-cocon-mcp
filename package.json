@@ -1,7 +1,7 @@
 {
   "name": "seo-topic-clusters",
-  "version": "1.0.2",
-  "description": "MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.",
+  "version": "1.1.0",
+  "description": "MCP server for product-led SEO: funnel mapping, internal linking matrix, JSON-LD bundles and orphan page detection.",
   "keywords": [
     "mcp",
     "mcp-server",

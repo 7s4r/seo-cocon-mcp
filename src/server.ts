@@ -17,7 +17,7 @@ export interface ServerOptions {
 export function createServer({ crawl = true, fetcher }: ServerOptions = {}): McpServer {
   const server = new McpServer({
     name: "seo-topic-clusters-product-led",
-    version: "1.0.2",
+    version: "1.1.0",
   });
 
   // ---------------------------------------------------------------------------

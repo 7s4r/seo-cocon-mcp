@@ -3,7 +3,7 @@
 [![npm version](https://img.shields.io/npm/v/seo-topic-clusters.svg)](https://www.npmjs.com/package/seo-topic-clusters)
 [![license](https://img.shields.io/npm/l/seo-topic-clusters.svg)](./LICENSE)
 
-MCP server for product-led SEO: funnel mapping, internal linking matrix and JSON-LD bundles.
+MCP server for product-led SEO: funnel mapping, internal linking matrix, JSON-LD bundles and orphan page detection.
 
 Built for the **SEO Optimizer** workflow on [vectalabs.io](https://vectalabs.io/tools/ai-seo-optimization-tool). It gives any Model Context Protocol client (Claude, Cursor, VS Code, Windsurf...) tools to structure a site around one pillar topic.
 
@@ -121,7 +121,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node dist/index.js
 
 ## Publishing
 
-Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.0.3`; the workflow builds, tests the package and publishes it.
+Releases are published to npm from GitHub Actions using npm Trusted Publishing (OIDC), no token stored. Create a GitHub release with a tag like `v1.1.0`; the workflow builds, tests the package and publishes it.
 
 For a manual publish:
 
