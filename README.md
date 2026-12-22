@@ -75,6 +75,12 @@ Or copy only `SKILL.md` into `.claude/skills/seo-cocon-product-led/SKILL.md`.
 
 The MCP tools above cover the same workflow step by step.
 
+## Claude directory plugin
+
+`directory-plugin/` holds `seo-cocon`, the skill-only plugin submitted to Claude's plugin directory, which accepts local MCP servers only from Verified organizations. Submit it with `directory-plugin` as the plugin path.
+
+Its `SKILL.md` is a copy of the one at the repository root: when you edit one, copy it over the other and raise the version in `directory-plugin/.claude-plugin/plugin.json`.
+
 ## Development
 
 ```bash
