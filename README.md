@@ -54,7 +54,17 @@ seo-cocon-mcp
 - `build_linking_matrix`: builds a hub to satellite internal linking matrix with varied anchors, sibling links and the forbidden anchors for the output language.
 - `generate_jsonld_bundle`: generates ready-to-paste JSON-LD blocks for an `Article`, a `BreadcrumbList` and an `FAQPage`.
 
-The server speaks stdio only. It needs no API key and makes no network call.
+The npm package runs the server locally over stdio. It needs no API key and makes no network call.
+
+## Hosted server (Vercel)
+
+The same tools can run as a remote MCP server over Streamable HTTP, for clients that only connect to a public URL. `api/mcp.ts` serves them at `/mcp`.
+
+- **Deploy**: import this repository in Vercel. `vercel.json` holds the settings and no environment variable is needed.
+- **Connect**: add `https://<your-domain>/mcp` as a custom connector in Claude, or run `claude mcp add --transport http seo-cocon https://<your-domain>/mcp`.
+- **Data**: the endpoint has no sign-in and no session. It processes each request in memory, and its code neither stores nor logs tool inputs. The hosting provider may keep request metadata such as IP addresses.
+
+Check a deployment with `npm run build`, then `MCP_URL=https://<your-domain>/mcp node --test test/http.test.mjs`.
 
 ## Claude skill: `seo-cocon-product-led`
 
@@ -80,6 +90,7 @@ The MCP tools above cover the same workflow step by step.
 ```bash
 npm install
 npm run build
+npm test
 npm start
 ```
 
